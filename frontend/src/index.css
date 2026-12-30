@@ -1,0 +1,121 @@
+@import 'tailwindcss';
+@import './styles/tokens.css';
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    min-height: 100%;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+    letter-spacing: inherit;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-crimson);
+    outline-offset: 2px;
+  }
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bs-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+}
+
+.bs-row {
+  background-color: var(--bg-row);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  transition: background-color 180ms var(--ease-ui), border-color 180ms var(--ease-ui);
+}
+
+.bs-row:hover {
+  background-color: var(--bg-row-hover);
+  border-color: var(--border-strong);
+}
+
+.bs-input {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  color: var(--ink-primary);
+  transition: border-color 160ms var(--ease-ui), background-color 160ms var(--ease-ui);
+}
+
+.bs-input:hover {
+  border-color: var(--border-strong);
+}
+
+.bs-input:focus {
+  border-color: var(--accent-crimson);
+  outline: none;
+}
+
+.bs-input::placeholder {
+  color: var(--ink-muted);
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-sidebar);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #272a35;
+  border-radius: 999px;
+  border: 2px solid var(--bg-sidebar);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3f4f;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--accent-crimson);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: #272a35 var(--bg-sidebar);
+    scrollbar-width: thin;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
